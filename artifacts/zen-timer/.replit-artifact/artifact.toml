@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "Zen Timer"
+version = "1.0.0"
+id = "artifacts/zen-timer"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23139
+
+[services.development]
+run = "pnpm --filter @workspace/zen-timer run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/zen-timer", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/zen-timer/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23139"
+BASE_PATH = "/"

@@ -1,0 +1,52 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&display=swap');
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --font-sans: 'Outfit', sans-serif;
+}
+
+:root {
+  --background: 223 54% 5%;
+  --foreground: 210 40% 96%;
+  --accent: 158 48% 57%;
+  --accent-foreground: 223 54% 5%;
+  --muted: 223 54% 12%;
+  --muted-foreground: 215 25% 65%;
+}
+
+.dark {
+  --background: 223 54% 5%;
+  --foreground: 210 40% 96%;
+  --accent: 158 48% 57%;
+  --accent-foreground: 223 54% 5%;
+  --muted: 223 54% 12%;
+  --muted-foreground: 215 25% 65%;
+}
+
+@layer base {
+  * {
+    border-color: transparent;
+  }
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+}
+
+@keyframes rapid-breathe {
+  0%, 100% { transform: scale(0.2); }
+  50% { transform: scale(1); }
+}
+
+.animate-rapid {
+  animation: rapid-breathe 3s ease-in-out infinite;
+}
